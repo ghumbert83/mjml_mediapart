@@ -1,0 +1,21 @@
+{
+  "name": "mjml_mediapart",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "chokidar": "^3.6.0",
+    "js-yaml": "^5.5.0",
+    "mjml": "^5.4.1",
+    "nunjucks": "^3.2.4",
+    "sass": "^1.108.2"
+  }
+}

@@ -1,0 +1,21 @@
+@use 'charte' as *;
+
+// Contenus riches saisis dans les textes (venant du YAML, puis d'Ownpage)
+.texte a {
+  color: $couleur_texte;
+  text-decoration: underline;
+}
+
+.texte em {
+  font-style: italic;
+}
+
+.texte ul,
+.texte ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.texte li {
+  margin-bottom: 8px;
+}

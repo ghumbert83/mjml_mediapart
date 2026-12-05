@@ -1,0 +1,15 @@
+@use 'charte' as *;
+
+// Mobile : en dessous du point de rupture de MJML
+@mixin mobile {
+  @media only screen and (max-width: ($point_rupture - 1px)) {
+    @content;
+  }
+}
+
+// Mode sombre (on le complétera à une étape dédiée)
+@mixin sombre {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}

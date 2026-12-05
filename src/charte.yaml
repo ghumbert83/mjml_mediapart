@@ -1,0 +1,14 @@
+couleur_texte: "#0b1d51"
+couleur_carte: "#ffffff"
+couleur_fond_page: "#f3f7ff"
+couleur_bandeau: "#e1ecff"
+couleur_beige: "#ece7dc"
+
+police: "Arial, Helvetica, sans-serif"
+taille_texte: "16px"
+taille_petit: "13px"
+taille_titre: "24px"
+interligne: "1.6"
+
+largeur: "600px"
+point_rupture: "480px"

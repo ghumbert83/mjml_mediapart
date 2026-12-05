@@ -1,0 +1,35 @@
+meta:
+  titre_page: "Ouvrir sa rédaction aux nouvelles voix"
+  preheader: "Créateur·ices de contenus : comment collaborer avec elles et eux ?"
+  lien_navigateur: "#"
+
+entete:
+  logo: "images/logo.png"
+  logo_alt: "Médianes stratégie"
+
+edito:
+  numero: 132
+  date: "26 novemebre 2026"
+  titre: "Titre édito"
+  paragraphe:
+    - "Bonjour à vous"
+    - "Un premier paragraphe d'introduction concret exemple choix valeur détail contenu résultat. Choix méthode place utile cadre saison direct entreprise. Nouvelle rapport nouvelle valeur ensemble niveau durable message contenu modèle client."
+    - "Un deuxième paragraphe, un peu plus long Contenu image nature ordre client vivant route effort sens. Temps message essai donnée version valeur outil, site discret objectif repas mesure réseau. Objectif client ensemble route public durable nouvelle version, moment projet nouvelle objectif réseau progrès cadre."
+  signature:
+    nom: "Prénom Nom"
+    fonction: "Responsable éditoriale"
+
+rubriques:
+  - titre: "Rubrique numéro une"
+    surtitre: "Surtitre de la première rubrique"
+    fond: blanc
+    intro: "Un paragagraphe d'intro de la première rubrique. Choix signal choix partie client nature, essai point objectif clair outil cadre. Partie temps parcours sens suite entreprise valeur. Réseau lecteur forme exemple repas service message signal."
+    paragagraphes:
+      - intertitre: "Le premier intertitre"
+        texte: "Texte du premier point, méthode ordre exemple lecteur réseau interface suite méthode rapport place public niveau support accueil support rapport ?"
+      - intertitre: "Le deuxième intertitre"
+        texte: "Le deuxième point, valeur effort modèle détail partie essai usage. Valeur marché client offre méthode route échange parcours signal. Repère offre interface interface travail, lecteur suite public équipe méthode. Méthode accueil sobre choix choix suite."
+    image:
+      src: "images/etude-de-cas.jpg"
+      alt: "Étude de cas : travailler avec des créateurs et créatrices de contenus"
+      url: "https://exemple.com/etude"

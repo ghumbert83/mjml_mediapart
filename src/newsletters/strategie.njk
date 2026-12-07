@@ -1,0 +1,106 @@
+{% extends "layouts/base.njk" %}
+
+{% block contenu %}
+
+  <mj-wrapper mj-class="header">
+    <mj-section>
+      <mj-column>
+        <mj-image src="https://gregoirehumbert.fr/ressources/mjml_mediapart/banner_1.png" padding="0"></mj-image>
+      </mj-column>
+    </mj-section>
+  </mj-wrapper>
+
+  {% for bloc in blocs%}
+    <mj-wrapper mj-class="carte-{{bloc.fond}}">
+      <mj-section>
+        <mj-column>
+          {% if bloc.surtitre_bloc %}<mj-text mj-class="surtitre">{{ bloc.surtitre_bloc }}</mj-text>{% endif %}
+          <mj-text mj-class="titre">{{ bloc.title_bloc }}</mj-text>
+          {% if bloc.soustitre_bloc %}
+            <mj-text mj-class="surtitre" padding-bottom="20px">{{ bloc.soustitre_bloc }}</mj-text>
+          {% endif %}
+          {% for item in bloc.content_bloc %}
+            {% for element in item.article %}
+                
+              {% if element.type === "texte" or element.type === "edito"%}
+                {% if element.titre %}
+                  <mj-text css-class="texte" mj-class="intertitre">{{ element.titre }}</mj-text>
+                {% endif %}
+                {% if element.sous_titre %}
+                  <mj-text css-class="texte" mj-class="surtitre">{{ element.sous_titre }}</mj-text>
+                {% endif %}
+                <mj-text
+                  css-class="texte"
+                  mj-class="texte_commun"
+                  padding="{{ '24px' if element.type == 'edito' else '15px' }} 0"
+                  {% if not element.titre and element.type != 'edito' %}padding-top="0px"{% endif %}
+                >
+                  {% for paragraphe in element.texte %}
+                    <p style="margin: 0 0 {{ '0' if loop.last else '25px' }} 0;">{{ paragraphe | safe }}</p>
+                  {% endfor %}
+                </mj-text>
+              
+              {% elif element.type == "note" %}
+                <mj-text mj-class="note" css-class="texte">
+                  {% for paragraphe in element.texte %}
+                    <p style="margin: 0 0 {{ '0' if loop.last else '25px' }} 0;">{{ paragraphe | safe }}</p>
+                  {% endfor %}
+                </mj-text>
+
+              {% elif element.type == "signature" %}
+                <mj-text mj-class="texte_commun" padding="0"><p style="margin: 0">—&nbsp;</p></mj-text>
+                <mj-text mj-class="surtitre">
+                  <p style="margin: 0">{{ element.text | safe }}</p>
+                </mj-text>
+
+              {% elif element.type == "image" %}
+                <mj-image 
+                  src="{{element.src}}"
+                  padding="15px 0"
+                  alt ="{{element.alt}}"
+                  href="{{element.url}}"
+                />
+                  {% if element.legend %}
+                    <mj-text css-class="texte" mj-class="texte_commun" padding="10px 0">
+                    <p><span style="font-size:13px">{{ element.legend }}</span></p>
+                    </mj-text>
+                  {% endif %}
+              
+              {% elif element.type == "button" %}
+                <mj-button 
+                  mj-class="button"
+                  href="{{element.url}}"
+                  width="255px"
+                >
+                  {{ element.texte | safe }}
+                </mj-button>
+
+              {% elif element.type == "liste" %}
+                {% if element.titre %}
+                  <mj-text css-class="texte" mj-class="intertitre">{{ element.titre }}</mj-text>
+                {% endif %}
+                <mj-text mj-class="texte_commun" css-class="texte" padding="15px 0">
+                  <ul>
+                    {% for item in element.items %}
+                      <li style="padding-top:{{ '10px' if element.contenu_principale else 0}}">{{ item | safe }}</li>
+                    {% endfor %}
+                  </ul>
+                </mj-text>
+              {% else %}
+                <mj-text color="red">⚠️ Type inconnu : {{ element.type }}</mj-text>
+              {% endif %}
+
+
+            {% endfor %}
+            {% if not loop.last %}
+              <mj-divider padding="15px 0" border-width="1px" border-color="#d1e2ff" />
+            {% endif %}
+          {% endfor %}
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    {% if not loop.last %}<mj-wrapper mj-class="separateur"></mj-wrapper>{% endif %}
+
+  {% endfor %}
+
+{% endblock %}

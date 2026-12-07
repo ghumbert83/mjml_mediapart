@@ -1,0 +1,40 @@
+<mjml lang="fr">
+  <mj-head>
+    <mj-title>{{ meta.titre_page }}</mj-title>
+    <mj-preview>{{ meta.preheader }}</mj-preview>
+    <mj-breakpoint width="{{ charte.point_rupture }}" />
+
+    <mj-attributes>
+      {# Valeurs par défaut de chaque composant #}
+      <mj-all font-family="{{ charte.police }}" />
+      <mj-wrapper padding="0" />
+      <mj-section padding="0" />
+      <mj-column padding="0" />
+      <mj-text color="{{ charte.couleur_texte }}" font-size="{{ charte.taille_texte }}" line-height="{{ charte.interligne }}" padding="0" />
+      <mj-image padding="0 0 16px 0" />
+      <mj-button background-color="{{ charte.couleur_cta }}" color="{{ charte.couleur_carte }}"
+                 font-size="{{ charte.taille_texte }}" border-radius="0"
+                 inner-padding="12px 24px" padding="15px 0" align="left" />
+      <mj-divider border-width="1px" border-color="{{ charte.couleur_texte }}" padding="8px 0 24px 0" />
+
+      {# Classes réutilisables (mj-class) #}
+      <mj-class name="carte-blanc" background-color="{{ charte.couleur_carte }}" padding="30px 45px 30px 45px" />
+      <mj-class name="carte-beige" background-color="{{ charte.couleur_beige }}" padding="30px 45px 30px 45px" />
+      <mj-class name="header" background-color="{{ charte.couleur_carte }}" padding="15px 15px 0 15px" />
+      <mj-class name="separateur" padding="10px 0" />
+
+      <mj-class name="texte_commun" margin="0" font-size="{{ charte.taille_texte }}" line-height="{{ charte.interligne }}" padding="0 0 16px 0" />
+      <mj-class name="titre" font-size="{{ charte.taille_titre }}" font-weight="bold" line-height="1.5" padding="0" />
+      <mj-class name="intertitre" font-size="{{ charte.taille_intertitre }}"  line-height="1.5" padding="0" padding-top="15px"/>
+      <mj-class name="surtitre" font-size="{{ charte.taille_petit }}" text-transform="uppercase" letter-spacing="0.65px" line-height="1.5" padding="0"/>
+      <mj-class name="note" font-style="italic" font-size="{{charte.taille_texte}}" line-height="1.5" padding="15px 0"/>
+    </mj-attributes>
+
+    <mj-style inline="inline">{{ styles.inline | safe }}</mj-style>
+    <mj-style>{{ styles.head | safe }}</mj-style>
+  </mj-head>
+
+  <mj-body background-color="{{ charte.couleur_fond_page }}" width="{{ charte.largeur }}">
+    {% block contenu %}{% endblock %}
+  </mj-body>
+</mjml>
